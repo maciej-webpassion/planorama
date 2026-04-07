@@ -153,6 +153,7 @@ const {
   importItems,
   exportAllItems,
   centerOnItems,
+  exportToImage,
 } = setPlanorama({
   stageContainer,
   itemsConfig: ITEMS_CONFIG,
@@ -216,6 +217,9 @@ const parkingItemButton = document.querySelector<HTMLButtonElement>('#btn-creato
 
 const saveButton = document.querySelector<HTMLButtonElement>('#btn-save')!;
 // const loadButton = document.querySelector<HTMLButtonElement>('#btn-load')!;
+
+const exportButton = document.querySelector<HTMLButtonElement>('#btn-export')!;
+const pixelRatioSelect = document.querySelector<HTMLSelectElement>('#select-pixel-ratio')!;
 
 const gapInput = document.querySelector<HTMLInputElement>('#input-gap')!;
 const columnsInput = document.querySelector<HTMLInputElement>('#input-cols')!;
@@ -326,6 +330,11 @@ saveButton.addEventListener('click', () => {
     console.log('Items saved to localStorage:', items);
     alert(`Saved ${items.length} items to localStorage`);
   });
+});
+
+exportButton.addEventListener('click', () => {
+  const pixelRatio = parseInt(pixelRatioSelect.value, 10);
+  exportToImage(pixelRatio);
 });
 
 // loadButton.addEventListener('click', () => {

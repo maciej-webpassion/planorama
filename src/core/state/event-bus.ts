@@ -19,7 +19,8 @@ type PlanoramaEvent =
   | 'viewport:changing'
   | 'item:action:updateById'
   | 'item:action:exportAll'
-  | 'item:action:importAll';
+  | 'item:action:importAll'
+  | 'stage:action:exportToImage';
 
 type EventMap = {
   [K in PlanoramaEvent]: any;

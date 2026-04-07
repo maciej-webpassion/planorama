@@ -15,6 +15,7 @@ import {
   getSpreadByOpts,
   ItemConfig,
   ItemUpdatePayload,
+  on,
   PlanoramaItem,
   setBackgroundConfig,
   setCreatorCurrentItemConfig,
@@ -102,6 +103,11 @@ export const setPlanorama = (config: PlanoramaConfig): Planorama => {
     effect(() => {
       setStageDraggableWithMode(stage, onViewModeChange);
     });
+
+    // export to image listener
+    on('stage:action:exportToImage', (pixelRatio: number) => {
+      exportStageToImage(stage, pixelRatio);
+    });
   }
 
   return {
@@ -137,6 +143,7 @@ export const setPlanorama = (config: PlanoramaConfig): Planorama => {
     setRotationAngle: (angle: number) => {
       setItemRotationAngle(angle);
     },
+    exportToImage: (pixelRatio: number = 1) => emit('stage:action:exportToImage', pixelRatio),
   };
 };
 
@@ -158,4 +165,24 @@ export function setStageDraggableWithMode(stage: Konva.Stage, onViewModeChange?:
   const mode = getModeValue();
   onViewModeChange?.(mode);
   stage.draggable(mode === 'viewport' ? true : false);
+}
+
+/**
+ * Export stage to image and download as PNG
+ * @param stage Konva Stage instance
+ * @param pixelRatio Resolution multiplier (1, 2, 3, or 4)
+ */
+function exportStageToImage(stage: Konva.Stage, pixelRatio: number = 1) {
+  console.log(pixelRatio);
+
+  const dataURL = stage.toDataURL({
+    pixelRatio,
+  });
+
+  const link = document.createElement('a');
+  link.download = `planorama-export-${Date.now()}.png`;
+  link.href = dataURL;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }

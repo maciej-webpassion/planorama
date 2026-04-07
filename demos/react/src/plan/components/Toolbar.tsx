@@ -1,6 +1,9 @@
+import { useState } from 'react';
+
 import AddIcon from '@mui/icons-material/Add';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import DeleteIcon from '@mui/icons-material/Delete';
+import DownloadIcon from '@mui/icons-material/Download';
 import PanToolIcon from '@mui/icons-material/PanTool';
 import RotateRightIcon from '@mui/icons-material/RotateRight';
 import ViewInArIcon from '@mui/icons-material/ViewInAr';
@@ -8,16 +11,7 @@ import ZoomInIcon from '@mui/icons-material/ZoomIn';
 import ZoomOutIcon from '@mui/icons-material/ZoomOut';
 import ZoomOutMapIcon from '@mui/icons-material/ZoomOutMap';
 import {
-  AppBar,
-  Box,
-  Button,
-  ButtonGroup,
-  Divider,
-  IconButton,
-  ToggleButton,
-  ToggleButtonGroup,
-  Toolbar as MuiToolbar,
-  Tooltip,
+    AppBar, Box, Button, ButtonGroup, Divider, FormControl, IconButton, MenuItem, Select, ToggleButton, ToggleButtonGroup, Toolbar as MuiToolbar, Tooltip
 } from '@mui/material';
 
 import type { ItemConfig, StageMode } from '@maciejwegrzynek/planorama';
@@ -43,12 +37,19 @@ export function Toolbar({ planorama, isReady, mode, currentItemType, itemsConfig
     deleteSelectedItems,
     cloneSelectedItems,
     setRotation,
+    exportToImage,
   } = planorama;
+
+  const [pixelRatio, setPixelRatio] = useState(1);
 
   const handleModeChange = (_event: React.MouseEvent<HTMLElement>, newMode: StageMode | null) => {
     if (newMode !== null) {
       setStageMode(newMode);
     }
+  };
+
+  const handleExport = () => {
+    exportToImage(pixelRatio);
   };
 
   return (
@@ -137,6 +138,36 @@ export function Toolbar({ planorama, isReady, mode, currentItemType, itemsConfig
             <IconButton
               size="small"
               color="error"
+
+        <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />
+
+        {/* Export Controls */}
+        <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center' }}>
+          <FormControl size="small" sx={{ minWidth: 80 }}>
+            <Select
+              value={pixelRatio}
+              onChange={(e) => setPixelRatio(Number(e.target.value))}
+              disabled={!isReady}
+              sx={{ height: 32 }}
+            >
+              <MenuItem value={1}>x1</MenuItem>
+              <MenuItem value={2}>x2</MenuItem>
+              <MenuItem value={3}>x3</MenuItem>
+              <MenuItem value={4}>x4</MenuItem>
+            </Select>
+          </FormControl>
+          <Tooltip title="Export to Image">
+            <Button
+              size="small"
+              variant="outlined"
+              startIcon={<DownloadIcon fontSize="small" />}
+              onClick={handleExport}
+              disabled={!isReady}
+            >
+              Export
+            </Button>
+          </Tooltip>
+        </Box>
               onClick={() => deleteSelectedItems()}
               disabled={!isReady || selectedItems.length === 0}
             >

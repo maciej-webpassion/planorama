@@ -221,4 +221,6 @@ export interface Planorama {
   exportAllItems: (callback: (items: PlanoramaItem[]) => void) => void;
   /** Import items onto stage */
   importItems: (items: PlanoramaItem[]) => void;
+  /** Export stage to image with specified pixel ratio */
+  exportToImage: (pixelRatio?: number) => void;
 }
